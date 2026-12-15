@@ -1,0 +1,7 @@
+! number of bodies
+2
+! dt (s), nsteps, m, k
+86400 1000 50 10
+! name mass (kg), x y z (m), vx vy vz (m/s)
+Sun 1.989e30 0.0 0.0 0.0 0.0 -12.478 0.0
+Jupiter 1.899e27 7.784e11 0.0 0.0 0.0 13057 0.0
