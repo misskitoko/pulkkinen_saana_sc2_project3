@@ -1,33 +1,33 @@
 program planetary
+    use reading
+    use functions
     implicit none
 
-    integer :: n, nsteps, m, k, i, ios
+    integer :: n, nsteps, m, k, i
     real(8) :: dt
-    real(8),allocatable :: mass(:), r(:,:), v(:,:)
+    real(8),allocatable :: mass(:), r(:,:), v(:,:), a(:,:)
     character(len=80),allocatable :: name(:)
+    character(len=80) :: filename = "run/sun_jupiter.dat"
 
+    call read_data(filename,n,nsteps,m,k,dt,mass,r,v,name)
 
-    open(unit=1,file="run/sun_jupiter.dat",iostat=ios,status="old")
-    if (ios/=0) then
-        print *, "*** Error in opening file"
-        stop
-    end if
-
-    read(1,*)
-    read(1,*) n
-    allocate(name(n))
-    allocate(mass(n))
-    allocate(r(3,n))
-    allocate(v(3,n))
-    read(1,*)
-    read(1,*) dt, nsteps, m, k
-    read(1,*)
+    allocate(a(3,n))
+    
     do i=1,n
-        read(1,*) name(i), mass(i), r(:,i), v(:,i)
-        print *, trim(name(i)), mass(i), r(:,i), v(:,i)
+        print *
+        print *, trim(name(i))
+        print *, "Mass (kg):", mass(i)
+        print *, "Position (m):", r(:,i)
+        print *, "Velocity (m/s):", v(:,i)
     end do
 
-    close(1)
+    print *
+    print *, "Acceleration (m/s^2):" 
+
+    call acceleration(mass,r,a)
+    do i=1,n
+        print *, trim(name(i)), a(:,i)
+    end do
 
 end program planetary
 
