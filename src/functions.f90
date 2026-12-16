@@ -24,4 +24,21 @@ contains
 
     end subroutine acceleration
 
+    !Calculating r, v and a at the next time step from those at the current step
+    subroutine verlet_step(mass,dt,r,v,a)
+        real(8),intent(in) :: mass(:), dt
+        real(8),intent(inout) ::  r(:,:), v(:,:), a(:,:)
+        real(8),allocatable :: a_new(:,:)
+        
+        allocate(a_new(3,size(mass)))
+        r = r+v*dt+0.5_8*a*dt**2
+
+        call acceleration(mass,r,a_new)
+        v = v+0.5_8*(a+a_new)*dt
+
+        a = a_new
+
+    end subroutine verlet_step
+
+
 end module functions
