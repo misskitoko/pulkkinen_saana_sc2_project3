@@ -7,7 +7,7 @@ program planetary
     real(8) :: dt
     real(8),allocatable :: mass(:), r(:,:), v(:,:), a(:,:)
     character(len=80),allocatable :: name(:)
-    character(len=80) :: filename = "run/sun_jupiter.dat"
+    character(len=80) :: filename = "run/planets.dat"
 
 
     call read_data(filename,n,nsteps,m,k,dt,mass,r,v,name)
