@@ -1,0 +1,7 @@
+! number of bodies
+2
+! dt (s), nsteps, m, k
+3600 720 500 1
+! name mass (kg), x y z (m), vx vy vz (m/s)
+Earth 5.97e24 0.0 0.0 0.0 0.0 -12.4968 0.0
+Moon 0.073e24 3844e5 0.0 0.0 0.0 1022 0.0

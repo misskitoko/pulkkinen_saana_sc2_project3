@@ -1,19 +1,20 @@
 program planetary
-    use reading
-    use functions
+    use reading     ! module for reading the input file
+    use functions   ! module for acceleration and the Verlet step
     implicit none
 
     integer :: n, nsteps, m, k, i, ios, step, iter
     real(8) :: dt
     real(8),allocatable :: mass(:), r(:,:), v(:,:), a(:,:)
     character(len=80),allocatable :: name(:)
-    character(len=80) :: filename = "run/planets.dat"
+    character(len=80) :: filename = "run/earth_moon.dat"   !Define filename 
 
 
     call read_data(filename,n,nsteps,m,k,dt,mass,r,v,name)
 
     allocate(a(3,n))
     
+    ! Printing the initial data of each object
     do i=1,n
         print *
         print *, trim(name(i))
@@ -26,7 +27,7 @@ program planetary
     print *
     print *, "Acceleration (m/s^2):" 
 
-
+    ! initial accelerations for the first Verlet step
     call acceleration(mass,r,a)
     do i=1,n
         print *, trim(name(i)), a(:,i)
@@ -35,7 +36,7 @@ program planetary
 
     print *
 
-
+    ! Opening the output file
     open(unit=10,file="run/output.dat",iostat=ios,status="replace")
     if (ios/=0) then
             print *, "*** Error in opening file output.dat"
@@ -57,6 +58,7 @@ program planetary
 
     print *
 
+    ! Main loop: one Verlet step per round
     do step = 1,nsteps  
         call verlet_step(mass,dt,r,v,a)
 
@@ -86,7 +88,7 @@ program planetary
    
     print *
 
-    ! End of the simulation
+    ! End of the simulation, saved and printed
     if (mod(nsteps,k) /= 0) then
         write(10,*) nsteps*dt, r
         iter = iter+1
@@ -108,7 +110,7 @@ program planetary
         end do
     end if
     
-    close(10)
+    close(10)   ! Closing the output file
 
 end program planetary
 

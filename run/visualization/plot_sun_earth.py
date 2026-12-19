@@ -24,30 +24,22 @@ earth_x /= AU
 earth_y /= AU
 
 # Creating two plots
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 6))
+plt.style.use("dark_background")
+plt.figure(figsize=(12, 6))
 
-# Plotting the orbits of Sun and Jupiter
-ax1.plot(sun_x, sun_y, label="Sun", color="gold")
-ax1.plot(sun_x[0], sun_y[0], color="gold", marker="o", markersize=20)  # Starting position of the Sun
-ax1.plot(earth_x, earth_y, label="Earth", color="blue")
-ax1.plot(earth_x[0], earth_y[0], color="blue", marker="o", markersize=8)
+# Plotting the orbits of Sun and Earth
+plt.plot(sun_x, sun_y, label="Sun", color="gold")
+plt.plot(sun_x[0], sun_y[0], color="gold", marker="o", markersize=20)  # Starting position of the Sun
+plt.plot(earth_x, earth_y, label="Earth", color="blue")
+plt.plot(earth_x[0], earth_y[0], color="blue", marker="o", markersize=8)
 
-ax1.set_title("Orbits of Sun and Earth")
-ax1.set_xlabel("x (AU)")
-ax1.set_ylabel("y (AU)")
-ax1.axis("equal")
-ax1.legend()
-ax1.grid()
+plt.title("Orbits of Sun and Earth")
+plt.xlabel("x (AU)")
+plt.ylabel("y (AU)")
+plt.axis("equal")
+plt.legend()
+plt.grid()
 
-# Plotting the Sun´s motion
-ax2.plot(sun_x, sun_y, color="gold")
-ax2.plot(sun_x[0], sun_y[0], color="gold", marker="o", markersize=20)  # Starting position of the Sun
-
-ax2.set_title("Orbit of the Sun")
-ax2.set_xlabel("x (AU)")
-ax2.set_ylabel("y (AU)")
-ax2.axis("equal")
-ax2.grid()
 
 plt.tight_layout()
 

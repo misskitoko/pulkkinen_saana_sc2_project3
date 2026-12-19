@@ -56,7 +56,7 @@ def update(frame):
 # Creating the animation
 anim = FuncAnimation(fig, update, frames=len(t), interval=30)
 # Saving the animation as a GIF
-anim.save("run/sun_jupiter.gif", writer=PillowWriter(fps=30))
+anim.save("run/visualization/sun_jupiter.gif", writer=PillowWriter(fps=30))
 
 #plt.show()
 
