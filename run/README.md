@@ -35,3 +35,5 @@ Task 3:
 python run/visualization/period.py run/planets.dat
 python run/visualization/plot_planets.py
 python run/visualization/animate_planets.py
+
+https://github.com/misskitoko/pulkkinen_saana_sc2_project3 
