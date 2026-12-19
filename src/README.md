@@ -24,7 +24,7 @@ r,v,a  = positions, velocities and accelerations
 name   = names of the objects
 
 
-Before running the program, define the filename (line 10, main.f90) into desired input file
+Before compiling the program, define the filename (line 10, main.f90) into desired input file
 
 To compile the program, modules has to be compiled before the main program
 Compilation:  
